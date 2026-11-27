@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealHunt — Black Friday 2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">DH</span>
+      <div>
+        <h1>DealHunt</h1>
+        <p class="tagline">Black Friday &amp; Cyber Monday 2026 — real deals, checked by hand</p>
+      </div>
+    </div>
+    <div class="header-stats">
+      <span class="stat"><strong id="deal-count">18</strong> deals</span>
+      <span class="stat">Checked <strong id="checked-at"></strong></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="toolbar" aria-label="Search and filters">
+    <label class="search-wrap">
+      <span class="visually-hidden">Search deals</span>
+      <input id="search" type="search" placeholder="Search a product, store or category…" autocomplete="off">
+    </label>
+
+    <div class="chips" id="cat-chips" role="group" aria-label="Filter by category"></div>
+
+    <div class="selects">
+      <label>Store
+        <select id="store-filter">
+          <option value="">All stores</option>
+        </select>
+      </label>
+      <label>Discount
+        <select id="discount-filter">
+          <option value="0">All discounts</option>
+          <option value="30">30% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort-select">
+          <option value="discount">Best discount</option>
+          <option value="saving">Biggest saving</option>
+          <option value="price">Lowest price</option>
+        </select>
+      </label>
+    </div>
+
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+    <p class="legend">Verdicts: <span class="badge badge-new-low">NEW LOW</span> lowest price seen this season &nbsp;·&nbsp; <span class="badge badge-strong">STRONG DEAL</span> a genuinely good cut &nbsp;·&nbsp; <span class="badge badge-routine">ROUTINE SALE</span> a small, common discount &nbsp;·&nbsp; <span class="badge badge-inflated">INFLATED</span> usual price looks pushed up</p>
+  </section>
+
+  <section class="grid" id="deal-grid" aria-label="Deals"></section>
+  <p class="empty" id="empty-state" hidden>No deals match — clear filters.</p>
+</main>
+
+<footer class="site-footer">
+  <p>Prices checked <span id="checked-at-footer"></span>. Deals verified in-session from store pages / deals sources naming the store.</p>
+  <p>Sale prices are what the store listed at check time; usual prices are the store list prices shown next to them. Prices can change — open the store link to confirm before you buy.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
