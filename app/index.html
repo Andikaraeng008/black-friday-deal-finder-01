@@ -17,14 +17,19 @@
       </div>
     </div>
     <div class="header-stats">
-      <span class="stat"><strong id="deal-count">18</strong> deals</span>
+      <span class="stat"><strong id="deal-count">30</strong> deals</span>
       <span class="stat">Checked <strong id="checked-at"></strong></span>
     </div>
   </div>
 </header>
 
 <main>
-  <section class="toolbar" aria-label="Search and filters">
+  <div class="view-tabs" role="tablist" aria-label="Views">
+    <button type="button" class="view-tab" id="tab-deals" role="tab" aria-selected="true">All deals</button>
+    <button type="button" class="view-tab" id="tab-compare" role="tab" aria-selected="false">Compare across stores <span id="compare-count"></span></button>
+  </div>
+
+  <section class="toolbar" id="toolbar" aria-label="Search and filters">
     <label class="search-wrap">
       <span class="visually-hidden">Search deals</span>
       <input id="search" type="search" placeholder="Search a product, store or category…" autocomplete="off">
@@ -36,6 +41,11 @@
       <label>Store
         <select id="store-filter">
           <option value="">All stores</option>
+        </select>
+      </label>
+      <label>Verdict
+        <select id="verdict-filter">
+          <option value="">All verdicts</option>
         </select>
       </label>
       <label>Discount
@@ -54,11 +64,18 @@
       </label>
     </div>
 
-    <p class="result-count" id="result-count" aria-live="polite"></p>
     <p class="legend">Verdicts: <span class="badge badge-new-low">NEW LOW</span> lowest price seen this season &nbsp;·&nbsp; <span class="badge badge-strong">STRONG DEAL</span> a genuinely good cut &nbsp;·&nbsp; <span class="badge badge-routine">ROUTINE SALE</span> a small, common discount &nbsp;·&nbsp; <span class="badge badge-inflated">INFLATED</span> usual price looks pushed up</p>
   </section>
 
+  <p class="result-count" id="result-count" aria-live="polite"></p>
+
   <section class="grid" id="deal-grid" aria-label="Deals"></section>
+
+  <section id="compare-view" hidden aria-label="Compare across stores">
+    <p class="compare-intro">Nine products are listed at more than one store. The cheapest store for each is flagged; open any store link to check the price before you buy.</p>
+    <div id="compare-list"></div>
+  </section>
+
   <p class="empty" id="empty-state" hidden>No deals match — clear filters.</p>
 </main>
 
